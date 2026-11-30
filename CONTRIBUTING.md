@@ -22,6 +22,8 @@ Keep pull requests small enough to review and include:
 
 Follow the repository's existing tool instructions and run the relevant checks before requesting review. Report checks accurately, including any environment limits or failures. Do not disable protections or remove failing checks just to make a pull request pass.
 
+For package repos that use mise and uv, start with the [toolchain guide](docs/tooling.md). Review the target repository's current metadata before adopting a template; especially keep its Spark dependency policy, license, and supported versions evidence-based.
+
 ## Safe examples and reports
 
 Use public documentation and synthetic data. Do not include credentials, private datasets, customer information, production endpoints, or confidential logs in issues, examples, notebooks, tests, or pull requests. Review dependencies and setup scripts before adding or running them.
