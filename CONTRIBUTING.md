@@ -1,0 +1,31 @@
+# Contributing to PySparky
+
+PySparky welcomes focused improvements to its learning material, examples, libraries, and maintenance. Read the [engineering policy](README.md) and the target repository's own instructions before proposing a change.
+
+## Before implementation
+
+1. Search the target repository's issues and pull requests for related work.
+2. For a feature, describe the recurring problem and show the native PySpark or standard-library approach first. Explain why a reusable helper improves on it.
+3. Choose one focused repository and keep the change within its scope. Do not add a mandatory dependency on another PySparky package.
+4. Check the target repository's license and the provenance of any reused code or examples. Preserve applicable notices; ask maintainers to resolve unclear rights before copying or publishing the material.
+
+## Pull requests
+
+Keep pull requests small enough to review and include:
+
+- The problem and intended behavior, including important null, type, ordering, and failure cases.
+- Tests for changed behavior, using synthetic data and public APIs.
+- Documentation or runnable examples for public behavior changes.
+- Compatibility and dependency impact, with exact Python, Spark, and Java versions used for relevant checks.
+- Action, collection, file I/O, network, model-loading, or session-creation behavior, if present.
+- Migration or release implications when public APIs or package metadata change.
+
+Follow the repository's existing tool instructions and run the relevant checks before requesting review. Report checks accurately, including any environment limits or failures. Do not disable protections or remove failing checks just to make a pull request pass.
+
+## Safe examples and reports
+
+Use public documentation and synthetic data. Do not include credentials, private datasets, customer information, production endpoints, or confidential logs in issues, examples, notebooks, tests, or pull requests. Review dependencies and setup scripts before adding or running them.
+
+## Review
+
+A maintainer may ask for a narrower scope, native alternative, more evidence, or a separate design discussion. Keep the issue and pull request description current as the implementation changes. Do not claim a feature is released until a verified release is available.
