@@ -46,6 +46,10 @@ A proposed feature or behavior change should include the native alternative, the
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution and review workflow. Each repository may add focused instructions that agree with this policy.
 
+## Maintainer tooling
+
+Package repositories use mise for pinned development tools and native uv for project environments, dependency locks, tests, builds, and documentation. The tested starting points are in [`templates/mise.toml`](templates/mise.toml) and [`templates/pyproject.toml`](templates/pyproject.toml); see the [toolchain guide](docs/tooling.md) before adopting them. These files are examples, not instructions to overwrite existing metadata or to choose a Spark dependency model without evidence.
+
 ## License and provenance
 
 PySparky's standard for new code is MIT, subject to repository-specific rights and provenance review. Existing repositories and third-party sources may have different terms. Check the target repository's license, preserve notices, and record source provenance. Do not assume a new license erases existing grants or that code can move between repositories because the ecosystem has a preferred license. Resolve rights and attribution before extracting, relicensing, or redistributing existing code; settle unclear terms before publication.
