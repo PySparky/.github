@@ -8,7 +8,7 @@ PySparky is an independent open-source ecosystem with two equally important goal
 - **Build:** maintain small, focused libraries with explicit APIs and independent installation and release lifecycles.
 - **Validate:** support guidance and libraries with runnable examples, meaningful tests, documented compatibility, and reproducible measurements where performance is discussed.
 
-The ecosystem is multi-repository. Spark remains responsible for distributed execution, Catalyst planning, jobs, stages, tasks, and storage. PySparky packages build on public Spark APIs and compose ordinary Python functions; they do not provide another distributed scheduler.
+The ecosystem is multi-repository. Spark remains responsible for distributed scheduling, optimization, and execution. PySparky packages build on public Spark APIs and compose ordinary Python functions; they do not provide another distributed scheduler.
 
 ## Feature admission
 
@@ -20,7 +20,7 @@ Choose a focused destination:
 |---|---|
 | General Spark column, DataFrame, session, or schema utilities | Core |
 | Validation rules and data-quality reports | Data Quality |
-| Function dependency graphs and selective plan construction | Pipeline |
+| Function dependency graphs and selective output construction | Pipeline |
 | Spark-native vector expressions and exact search | Vector |
 | Explicit model-inference adapters | AI |
 | Configuration dictionary generation | Config |
