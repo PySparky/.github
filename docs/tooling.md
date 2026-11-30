@@ -45,6 +45,21 @@ uv run --locked --group docs mkdocs build --strict
 
 The exact available tasks depend on the repository. Educational projects and the static site may omit package-build or Spark tasks.
 
+## Reusable package workflow
+
+Package repositories can call `.github/workflows/python-package.yml` from the `PySparky/.github` repository. Pin the call to the full commit SHA that contains the reviewed workflow; do not use `main`, a branch, or a moving major tag. Pass `test_matrix` as a JSON array of explicit supported tuples, for example:
+
+```json
+[
+  {"python": "3.10.22", "java": "temurin-17.0.21.1+2", "spark": "3.5.8"},
+  {"python": "3.11.18", "java": "temurin-17.0.21.1+2", "spark": "4.0.3"}
+]
+```
+
+The workflow installs each tuple in its own runner, uses mise for Python/Java/uv, runs `uv sync --locked`, and then installs the selected Spark version into that job's project environment. The lockfile remains unchanged across matrix jobs. Non-Spark projects still provide `java` and `spark` keys with empty strings. Jobs have `contents: read` and receive no publishing secrets.
+
+The build job checks the locked project, builds wheel and sdist, and optionally runs a project-local `license_check_script` against the source files and `dist/`. Release workflows should pass that script. This validates the artifact; it does not publish it. Keep publication and trusted-publishing configuration separate until project ownership and release permissions are verified.
+
 ## Package metadata and Spark dependencies
 
 Use `templates/pyproject.toml` as a starting point for an independently installable src-layout package, not as a drop-in file. Replace the sample project name, URLs, description, version, license, Python floor, and dependencies. Add a `LICENSE` only when rights and provenance are established.

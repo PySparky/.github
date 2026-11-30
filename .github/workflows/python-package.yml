@@ -1,0 +1,129 @@
+name: Reusable Python package validation
+
+on:
+  workflow_call:
+    inputs:
+      package_path:
+        description: Path to the Python project within the checked out repository
+        required: false
+        type: string
+        default: .
+      test_matrix:
+        description: >-
+          JSON array of supported tuples. Each object must contain python, java, and
+          spark keys; use empty strings for java and spark in non-Spark projects.
+        required: true
+        type: string
+      release_python_version:
+        description: Python used for artifact and license metadata validation
+        required: false
+        type: string
+        default: 3.11.18
+      license_check_script:
+        description: Optional repository script that checks source and dist license consistency
+        required: false
+        type: string
+        default: ''
+
+jobs:
+  test:
+    name: Test supported tuple
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.test_matrix) }}
+    env:
+      PYTHON_VERSION: ${{ matrix.python }}
+      JAVA_VERSION: ${{ matrix.java }}
+      SPARK_VERSION: ${{ matrix.spark }}
+    steps:
+      # actions/checkout v7, pinned to its resolved commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      # mise-action v5, pinned to its resolved commit.
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4
+        with:
+          version: 2026.11.14
+          install: false
+          working_directory: ${{ inputs.package_path }}
+
+      - name: Install and verify the selected tool tuple
+        shell: bash
+        working-directory: ${{ inputs.package_path }}
+        run: |
+          tools=("python@${PYTHON_VERSION}" "uv@0.13.10")
+          if [[ -n "${JAVA_VERSION}" ]]; then
+            tools+=("java@${JAVA_VERSION}")
+          fi
+
+          mise install "${tools[@]}"
+          mise exec "${tools[@]}" -- python --version
+          mise exec "${tools[@]}" -- uv --version
+          if [[ -n "${JAVA_VERSION}" ]]; then
+            mise exec "${tools[@]}" -- java -version
+          fi
+          mise exec "${tools[@]}" -- uv sync --locked
+
+      - name: Install the tuple's Spark runtime
+        if: ${{ matrix.spark != '' }}
+        shell: bash
+        working-directory: ${{ inputs.package_path }}
+        run: |
+          tools=("python@${PYTHON_VERSION}" "java@${JAVA_VERSION}" "uv@0.13.10")
+          mise exec "${tools[@]}" -- uv pip install \
+            --python .venv/bin/python "pyspark==${SPARK_VERSION}"
+          mise exec "${tools[@]}" -- uv run --no-sync python -c \
+            'import os, pyspark; print("PySpark", pyspark.__version__); assert pyspark.__version__ == os.environ["SPARK_VERSION"]'
+
+      - name: Lint, type-check, and test
+        shell: bash
+        working-directory: ${{ inputs.package_path }}
+        run: |
+          tools=("python@${PYTHON_VERSION}" "uv@0.13.10")
+          if [[ -n "${JAVA_VERSION}" ]]; then
+            tools+=("java@${JAVA_VERSION}")
+          fi
+          mise exec "${tools[@]}" -- uv run --no-sync ruff check .
+          mise exec "${tools[@]}" -- uv run --no-sync ruff format --check .
+          mise exec "${tools[@]}" -- uv run --no-sync mypy src
+          mise exec "${tools[@]}" -- uv run --no-sync pytest
+
+  build:
+    name: Build and validate release metadata
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      RELEASE_PYTHON_VERSION: ${{ inputs.release_python_version }}
+      LICENSE_CHECK_SCRIPT: ${{ inputs.license_check_script }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4
+        with:
+          version: 2026.11.14
+          install: false
+          working_directory: ${{ inputs.package_path }}
+
+      - name: Sync the locked project and build distributions
+        shell: bash
+        working-directory: ${{ inputs.package_path }}
+        run: |
+          tools=("python@${RELEASE_PYTHON_VERSION}" "uv@0.13.10")
+          mise install "${tools[@]}"
+          mise exec "${tools[@]}" -- python --version
+          mise exec "${tools[@]}" -- uv --version
+          mise exec "${tools[@]}" -- uv sync --locked --no-default-groups
+          mise exec "${tools[@]}" -- uv build --out-dir dist
+
+      - name: Check license consistency in source and built artifacts
+        if: ${{ inputs.license_check_script != '' }}
+        shell: bash
+        working-directory: ${{ inputs.package_path }}
+        run: |
+          mise exec "python@${RELEASE_PYTHON_VERSION}" "uv@0.13.10" -- \
+            python "${LICENSE_CHECK_SCRIPT}" --dist dist
