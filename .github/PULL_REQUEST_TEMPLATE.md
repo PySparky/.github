@@ -12,7 +12,8 @@ Describe the problem and intended outcome.
 ## Strategic tracking
 
 - Parent or owning issue:
-- [ ] The issue is tracked in the single **PySparky development** organization project when it represents planned work.
+- [ ] The issue remains in its owning repository; maintainers track strategic
+  work on the single private organization Project.
 - [ ] Cross-repository changes link to the same parent issue; no separate project board was created.
 
 ## Verification

@@ -7,9 +7,9 @@ body:
       value: >-
         Search existing issues and pull requests first. Use public documentation
         and synthetic data; do not include secrets or private information.
-        Planned work across PySparky repositories is tracked in the single
-        organization project named PySparky development. Do not create another
-        project board.
+        Planned work across PySparky repositories is tracked by maintainers in
+        the single private organization Project. Project access is not required
+        to submit a proposal. Do not create another project board.
   - type: input
     id: repository
     attributes:
