@@ -48,13 +48,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution and review workflow.
 
 ## One project for organization work
 
-Use the existing organization-level GitHub Project **PySparky development** as
-the only project board for planned work across the PySparky ecosystem. This
-includes library, documentation, policy, and educational repositories. Issues
-stay in the repository that owns the outcome; add each active strategic issue
-to the shared project. Find it from the [PySparky project
-list](https://github.com/orgs/PySparky/projects). Do not create repository,
-team, or local Kanban boards.
+Maintainers use one private organization-level GitHub Project as the sole board
+for strategic work across library, documentation, policy, and educational
+repositories. Issues stay in the repository that owns the outcome; maintainers
+with access add unique active strategic issues to the shared project. The board
+is private, so contributors can propose work through issues in the owning
+repository without Project access. Do not create repository, team, or local
+Kanban boards.
 
 For cross-repository work, keep one parent issue with the shared outcome and
 link the affected pull requests. Create a separate issue only when the work is

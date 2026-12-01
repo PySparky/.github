@@ -21,7 +21,7 @@ configuration, credentials, or personal workspace paths.
 
 ## Project tracking and recovery
 
-- Use the single organization-level GitHub Project **PySparky development** for planned work across all PySparky repositories. Open it from the [organization project list](https://github.com/orgs/PySparky/projects); do not create a repository, team, or local Kanban board.
+- Use the single private organization-level GitHub Project for strategic work across all PySparky repositories. Maintainers with access add unique active issues to it. Contributors without Project access should use the owning repository's issue tracker; board access is not required to contribute. Do not create another organization, repository, team, or local Kanban board.
 - Keep issues in the repository that owns the outcome and add active strategic issues to the shared project. For cross-repository work, use one parent issue and link the affected pull requests. Create another issue only for work that can be delivered independently, and add it to the same project.
 - Do not create remote issues for temporary implementation steps. For substantial work, use a private `TASK.md` checklist under the shared workspace's `.agent/tasks/github/PySparky/<repository>/<issue>/` path. The parent issue owns the outcomes; the checklist owns only tactical steps, dependencies, checkpoints, validation, and blockers.
 - Do not make a local board or commit temporary execution state to a product repository. Keep credentials, private datasets, machine paths, and transcripts out of the checklist.
