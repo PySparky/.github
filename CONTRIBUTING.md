@@ -9,6 +9,30 @@ PySparky welcomes focused improvements to its learning material, examples, libra
 3. Choose one focused repository and keep the change within its scope. Do not add a mandatory dependency on another PySparky package.
 4. Check the target repository's license and the provenance of any reused code or examples. Preserve applicable notices; ask maintainers to resolve unclear rights before copying or publishing the material.
 
+## Project tracking and recovery
+
+Use the single organization-level GitHub Project **PySparky development** for
+planned work across every PySparky repository. Issues stay in the repository
+that owns the work and are added to this shared project; do not create another
+organization, repository, team, or local Kanban board. The project can be
+opened from the [PySparky project
+list](https://github.com/orgs/PySparky/projects).
+
+For a cross-repository deliverable, use one parent issue for the shared
+outcome and link the affected pull requests. Create a separate repository
+issue only for work with independent value, and add it to the same project.
+Do not create remote issues for every implementation step.
+
+When a substantial issue needs persistent execution state, keep one private
+`TASK.md` checklist under the shared workspace's
+`.agent/tasks/github/PySparky/<repository>/<issue>/` path. The parent issue
+defines outcomes; the checklist records local steps, dependencies, checkpoints,
+verification, and blockers. Do not create a local board or commit temporary
+execution state to product repositories. On recovery, reconcile the checklist
+with the actual branch, commits, worktree, and completed verification before
+continuing. Keep the parent issue open until all required repository work is
+merged and post-merge checks pass.
+
 ## Pull requests
 
 Keep pull requests small enough to review and include:

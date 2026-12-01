@@ -9,6 +9,12 @@ Describe the problem and intended outcome.
 - Compatibility and migration implications:
 - Dependencies, actions, I/O, or other side effects:
 
+## Strategic tracking
+
+- Parent or owning issue:
+- [ ] The issue is tracked in the single **PySparky development** organization project when it represents planned work.
+- [ ] Cross-repository changes link to the same parent issue; no separate project board was created.
+
 ## Verification
 
 List the exact commands and relevant Python, Spark, and Java versions. Include results and any checks that could not run.
