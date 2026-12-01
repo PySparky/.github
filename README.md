@@ -46,6 +46,17 @@ A proposed feature or behavior change should include the native alternative, the
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution and review workflow. Each repository may add focused instructions that agree with this policy.
 
+## Reusable contribution templates
+
+The organization-level [bug report](.github/ISSUE_TEMPLATE/bug-report.yml) and
+[task proposal](.github/ISSUE_TEMPLATE/task-proposal.yml) forms and
+[pull request template](.github/PULL_REQUEST_TEMPLATE.md) are provided to
+PySparky repositories that do not define their own local templates. GitHub
+repositories can override those defaults with local files. The
+[`templates/AGENTS.md`](templates/AGENTS.md) file is a starting point for
+maintainers to adapt and commit in each repository; GitHub does not distribute
+it as a default community health file.
+
 ## Maintainer tooling
 
 Package repositories use mise for pinned development tools and native uv for project environments, dependency locks, tests, builds, and documentation. The tested starting points are in [`templates/mise.toml`](templates/mise.toml) and [`templates/pyproject.toml`](templates/pyproject.toml); see the [toolchain guide](docs/tooling.md) before adopting them. These files are examples, not instructions to overwrite existing metadata or to choose a Spark dependency model without evidence.
@@ -55,10 +66,12 @@ Package repositories use mise for pinned development tools and native uv for pro
 PySparky's standard for new code is MIT, subject to repository-specific rights and provenance review. Existing repositories and third-party sources may have different terms. Check the target repository's license, preserve notices, and record source provenance. Do not assume a new license erases existing grants or that code can move between repositories because the ecosystem has a preferred license. Resolve rights and attribution before extracting, relicensing, or redistributing existing code; settle unclear terms before publication.
 
 The original engineering policy, contribution guide, tooling documentation,
-templates, workflows, provenance, and license-check source in this repository
-are licensed under MIT; see [LICENSE](LICENSE). The organization profile README
-and logo image files are excluded pending separate provenance review. See
-[PROVENANCE.md](PROVENANCE.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+issue and pull request forms, repository instructions template, workflows,
+provenance, and license-check source in this repository are licensed under MIT;
+see [LICENSE](LICENSE). The organization profile README and logo image
+files are excluded pending separate provenance review. See
+[PROVENANCE.md](PROVENANCE.md) and
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Status and releases
 

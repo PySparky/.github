@@ -14,6 +14,15 @@ repository's MIT scope covers its original engineering policy, contribution
 guidance, tooling documentation, package templates, license-check source, and
 workflow source. The root `LICENSE` states the same scope.
 
+The organization issue forms, pull request template, and repository-specific
+`AGENTS.md` starting template added for TOOL-003 were authored for this
+repository from the PySparky engineering policy and independently written
+acceptance requirements. GitHub's public documentation was consulted to verify
+the supported paths and issue form syntax; no GitHub documentation text or
+third-party template source was copied. These original files are included in
+the MIT scope listed in `LICENSE` and checked by
+`scripts/check_license_scope.py`.
+
 The files `pysparky.png` and `pysparky_imresizer.jpg` were uploaded in commit
 `1dd60ddbf4444d411a0ecb51242002eccd70b77b`. Git history does not record their
 creation source or license. They remain outside the MIT grant until their

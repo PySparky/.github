@@ -4,7 +4,11 @@ Copyright (c) 2026 Cenz Wong
 
 Scope: This license applies to original content in `README.md`,
 `CONTRIBUTING.md`, `docs/tooling.md`, `templates/mise.toml`,
-`templates/pyproject.toml`, `.github/workflows/python-package.yml`,
+`templates/pyproject.toml`, `templates/AGENTS.md`,
+`.github/ISSUE_TEMPLATE/config.yml`,
+`.github/ISSUE_TEMPLATE/bug-report.yml`,
+`.github/ISSUE_TEMPLATE/task-proposal.yml`,
+`.github/PULL_REQUEST_TEMPLATE.md`, `.github/workflows/python-package.yml`,
 `.github/workflows/license-consistency.yml`, `scripts/check_license_scope.py`,
 `PROVENANCE.md`, and `THIRD-PARTY-NOTICES.md`. It excludes
 `profile/README.md`, `pysparky.png`, and `pysparky_imresizer.jpg`, whose
