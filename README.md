@@ -54,6 +54,12 @@ Package repositories use mise for pinned development tools and native uv for pro
 
 PySparky's standard for new code is MIT, subject to repository-specific rights and provenance review. Existing repositories and third-party sources may have different terms. Check the target repository's license, preserve notices, and record source provenance. Do not assume a new license erases existing grants or that code can move between repositories because the ecosystem has a preferred license. Resolve rights and attribution before extracting, relicensing, or redistributing existing code; settle unclear terms before publication.
 
+The original engineering policy, contribution guide, tooling documentation,
+templates, workflows, provenance, and license-check source in this repository
+are licensed under MIT; see [LICENSE](LICENSE). The organization profile README
+and logo image files are excluded pending separate provenance review. See
+[PROVENANCE.md](PROVENANCE.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## Status and releases
 
 Documentation and package pages must distinguish released, experimental, and planned work. A merged branch is not a release: publish a version only after its package, compatibility, documentation, and artifact checks pass. Keep libraries independently versioned; do not imply a coordinated release unless one is explicitly planned.
