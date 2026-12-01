@@ -34,3 +34,8 @@ The repository does not vendor third-party implementation source. The
 workflow references actions by immutable commit SHA; their implementation
 remains external and is not included in the MIT scope. See
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+The repository-level `AGENTS.md` and the updates to the engineering and
+contribution policies were authored from PySparky issue #11 and the owner's
+one-board decision. The guidance is original policy text; no third-party
+instructions or implementation code were copied.

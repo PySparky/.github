@@ -19,6 +19,14 @@ configuration, credentials, or personal workspace paths.
 3. Follow the repository's existing dependency manager and lockfile. For projects using the PySparky toolchain, use mise for pinned tools and uv for the project environment.
 4. Find the native PySpark or standard-library approach before adding a helper or dependency.
 
+## Project tracking and recovery
+
+- Use the single organization-level GitHub Project **PySparky development** for planned work across all PySparky repositories. Open it from the [organization project list](https://github.com/orgs/PySparky/projects); do not create a repository, team, or local Kanban board.
+- Keep issues in the repository that owns the outcome and add active strategic issues to the shared project. For cross-repository work, use one parent issue and link the affected pull requests. Create another issue only for work that can be delivered independently, and add it to the same project.
+- Do not create remote issues for temporary implementation steps. For substantial work, use a private `TASK.md` checklist under the shared workspace's `.agent/tasks/github/PySparky/<repository>/<issue>/` path. The parent issue owns the outcomes; the checklist owns only tactical steps, dependencies, checkpoints, validation, and blockers.
+- Do not make a local board or commit temporary execution state to a product repository. Keep credentials, private datasets, machine paths, and transcripts out of the checklist.
+- To recover work, read the parent issue and checklist, inspect the branch, commit, and worktree, reconcile recorded progress with the actual changes, then continue. Keep the parent issue open until all required changes are merged and post-merge checks pass.
+
 ## Engineering expectations
 
 - Use public PySpark APIs, ordinary composable functions, explicit inputs, and predictable errors.

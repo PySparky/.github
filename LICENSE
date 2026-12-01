@@ -2,7 +2,7 @@ MIT License
 
 Copyright (c) 2026 Cenz Wong
 
-Scope: This license applies to original content in `README.md`,
+Scope: This license applies to original content in `README.md`, `AGENTS.md`,
 `CONTRIBUTING.md`, `docs/tooling.md`, `templates/mise.toml`,
 `templates/pyproject.toml`, `templates/AGENTS.md`,
 `.github/ISSUE_TEMPLATE/config.yml`,

@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LICENSED_PATHS = (
     "README.md",
+    "AGENTS.md",
     "CONTRIBUTING.md",
     "docs/tooling.md",
     "templates/mise.toml",

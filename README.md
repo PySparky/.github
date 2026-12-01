@@ -46,6 +46,24 @@ A proposed feature or behavior change should include the native alternative, the
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution and review workflow. Each repository may add focused instructions that agree with this policy.
 
+## One project for organization work
+
+Use the existing organization-level GitHub Project **PySparky development** as
+the only project board for planned work across the PySparky ecosystem. This
+includes library, documentation, policy, and educational repositories. Issues
+stay in the repository that owns the outcome; add each active strategic issue
+to the shared project. Find it from the [PySparky project
+list](https://github.com/orgs/PySparky/projects). Do not create repository,
+team, or local Kanban boards.
+
+For cross-repository work, keep one parent issue with the shared outcome and
+link the affected pull requests. Create a separate issue only when the work is
+independently valuable, and add that issue to the same project. Intermediate
+implementation steps belong in a private `TASK.md` checklist only when a
+deliverable needs persistent local decomposition; they do not become a second
+board or a stream of temporary remote issues. The parent issue remains the
+source of required outcomes.
+
 ## Reusable contribution templates
 
 The organization-level [bug report](.github/ISSUE_TEMPLATE/bug-report.yml) and
