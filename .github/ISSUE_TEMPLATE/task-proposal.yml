@@ -1,0 +1,52 @@
+name: Task proposal
+description: Propose a scoped engineering, documentation, or maintenance task.
+title: "[Task]: "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Search existing issues and pull requests first. Use public documentation
+        and synthetic data; do not include secrets or private information.
+  - type: input
+    id: repository
+    attributes:
+      label: Target repository
+      description: Name the PySparky repository where this work belongs.
+      placeholder: https://github.com/PySparky/<repository>
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and motivation
+      description: Describe the recurring problem and who it affects.
+    validations:
+      required: true
+  - type: textarea
+    id: native-alternative
+    attributes:
+      label: Native PySpark or standard-library alternative
+      description: Show the existing approach and explain the gap this task addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope and acceptance criteria
+      description: State observable outcomes and what evidence will confirm completion.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Compatibility, dependencies, and side effects
+      description: Note version support, new dependencies, actions, I/O, or release effects.
+    validations:
+      required: true
+  - type: textarea
+    id: related-work
+    attributes:
+      label: Related issues, pull requests, or references
+      description: Link related work and authoritative documentation.
+    validations:
+      required: false

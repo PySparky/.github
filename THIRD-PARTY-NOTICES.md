@@ -2,6 +2,11 @@
 
 This repository does not vendor third-party source code.
 
+The contribution-template documentation links to GitHub's public documentation
+for community health files and issue form syntax. Those pages were consulted
+for format and behavior; their text and example templates are not reproduced
+in this repository.
+
 The workflow files reference external GitHub Actions by immutable commit SHA:
 
 - `actions/checkout` at `3d3c42e5aac5ba805825da76410c181273ba90b1`

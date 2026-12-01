@@ -22,6 +22,19 @@ Keep pull requests small enough to review and include:
 
 Follow the repository's existing tool instructions and run the relevant checks before requesting review. Report checks accurately, including any environment limits or failures. Do not disable protections or remove failing checks just to make a pull request pass.
 
+GitHub uses the organization's default [bug report](.github/ISSUE_TEMPLATE/bug-report.yml)
+and [task proposal](.github/ISSUE_TEMPLATE/task-proposal.yml) forms when a
+repository has no local issue templates. The default
+[pull request template](.github/PULL_REQUEST_TEMPLATE.md) is likewise used
+when the target repository has no local pull request template. A repository's
+local files take precedence. The
+[repository-specific agent instructions template](templates/AGENTS.md) is for
+maintainers to adapt and commit themselves; GitHub does not apply it
+automatically. See GitHub's documentation on [default community health
+files](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)
+and [issue form
+syntax](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms).
+
 For package repos that use mise and uv, start with the [toolchain guide](docs/tooling.md). Review the target repository's current metadata before adopting a template; especially keep its Spark dependency policy, license, and supported versions evidence-based.
 
 ## Safe examples and reports
