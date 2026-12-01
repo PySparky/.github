@@ -11,12 +11,12 @@ PySparky welcomes focused improvements to its learning material, examples, libra
 
 ## Project tracking and recovery
 
-Use the single organization-level GitHub Project **PySparky development** for
-planned work across every PySparky repository. Issues stay in the repository
-that owns the work and are added to this shared project; do not create another
-organization, repository, team, or local Kanban board. The project can be
-opened from the [PySparky project
-list](https://github.com/orgs/PySparky/projects).
+Maintainers use one private organization-level GitHub Project as the sole board
+for planned work across every PySparky repository. Issues stay in the repository
+that owns the work; maintainers with access add unique active strategic issues
+to the shared project. Contributors can propose work through issues in the
+owning repository without Project access. Do not create another organization,
+repository, team, or local Kanban board.
 
 For a cross-repository deliverable, use one parent issue for the shared
 outcome and link the affected pull requests. Create a separate repository
