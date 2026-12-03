@@ -77,7 +77,7 @@ it as a default community health file.
 
 ## Maintainer tooling
 
-Package repositories use mise for pinned development tools and native uv for project environments, dependency locks, tests, builds, and documentation. The tested starting points are in [`templates/mise.toml`](templates/mise.toml) and [`templates/pyproject.toml`](templates/pyproject.toml); see the [toolchain guide](docs/tooling.md) before adopting them. These files are examples, not instructions to overwrite existing metadata or to choose a Spark dependency model without evidence.
+Package repositories use mise for pinned development tools and native uv for Python project environments, dependency locks, tests, and builds. The starting points are in [`templates/mise.toml`](templates/mise.toml), [`templates/pyproject.toml`](templates/pyproject.toml), and [`templates/docs-site/`](templates/docs-site/); see the [toolchain guide](docs/tooling.md) before adopting them. These files are examples, not instructions to overwrite existing metadata or to choose a Spark dependency model without evidence.
 
 ## License and provenance
 

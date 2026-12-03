@@ -59,7 +59,7 @@ files](https://docs.github.com/en/communities/setting-up-your-project-for-health
 and [issue form
 syntax](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms).
 
-For package repos that use mise and uv, start with the [toolchain guide](docs/tooling.md). Review the target repository's current metadata before adopting a template; especially keep its Spark dependency policy, license, and supported versions evidence-based.
+For package repos that use mise and uv, start with the [toolchain guide](docs/tooling.md). Documentation sites use the pinned Astro, Starlight, Pydocs, Griffe, and pnpm workflow described there. Review the target repository's current metadata before adopting a template; especially keep its Spark dependency policy, license, and supported versions evidence-based.
 
 ## Safe examples and reports
 

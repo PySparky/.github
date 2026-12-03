@@ -30,8 +30,6 @@ depends = ["lint", "format-check", "typecheck", "test"]
 [tasks.build]
 run = "uv build"
 
-[tasks.docs]
-run = "uv run --locked --group docs mkdocs serve"
-
-[tasks.docs-build]
-run = "uv run --locked --group docs mkdocs build --strict"
+# A documentation site is a separate Astro/pnpm application. See
+# `docs/tooling.md`; add its pinned Node.js/pnpm tools and site tasks only to
+# repositories that actually own a site.
