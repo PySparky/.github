@@ -8,7 +8,9 @@ Use mise to pin maintainer tools and uv directly for Python project work. `pypro
 |---|---|---|
 | Python | `3.11.18` | Common development interpreter; packages target Python `>=3.10` only where their compatibility is verified |
 | Java | `temurin-17.0.21.1+2` | Spark development and tests; remove from non-Spark projects |
-| uv | `0.13.10` | Sync, lock, run, build, and docs dependencies |
+| uv | `0.13.10` | Sync, lock, run, build, and pinned Griffe extraction |
+| Node.js | `22.23.5` | Build Astro and Starlight documentation sites |
+| pnpm | `12.26.0` | Install the committed JavaScript lockfile and run site commands |
 | Build backend | `uv_build>=0.13.10,<0.14` | Src-layout Python packages where the backend fits the repository |
 
 Python 3.10.22 is the minimum candidate tested for Spark packages. The recorded Spark tests cover specific Python/Spark/Java tuples; they do not establish a full Cartesian compatibility matrix. State exact versions actually tested in each repository's docs and CI.
@@ -24,7 +26,6 @@ uv lock                 # first lock generation only; review uv.lock
 mise run setup           # uv sync --locked
 mise run check
 mise run build
-mise run docs-build
 ```
 
 For a non-Spark package, omit the Java pin. Do not run `uv lock` as routine maintenance; use it for initial lock creation or a reviewed dependency change. Do not rely on shell activation or a second environment manager. uv owns `.venv` and the dependency lock.
@@ -40,10 +41,45 @@ uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked mypy src
 uv build
-uv run --locked --group docs mkdocs build --strict
+pnpm install --frozen-lockfile
+pnpm build
 ```
 
-The exact available tasks depend on the repository. Educational projects and the static site may omit package-build or Spark tasks.
+The exact available tasks depend on the repository. Educational projects may
+omit package-build or Spark tasks. Documentation sites are build-time
+applications: they use Astro and Starlight, with `starlight-pydocs` for Python
+API references, Griffe for source extraction, Pagefind for static full-text
+search, and GitHub Pages for hosting. Keep the site dependencies in that
+repository's `package.json` and `pnpm-lock.yaml`; do not add Node.js or browser
+dependencies to Python package runtime metadata.
+
+Documentation sites that extract Python source need `uv` available on `PATH`.
+Pin the Griffe version in the Pydocs runner, for example
+`uvx --from griffe==2.4.1 griffe`, so a clean build cannot silently switch
+extraction behavior. For a central portal that documents packages from other
+repositories, check out each public source repository at a recorded commit in
+CI and use that same commit for generated source links. Do not make a CI build
+depend on a developer's sibling-checkout layout or a mutable `main` reference.
+
+For a starting point, copy the files in [`templates/docs-site/`](../templates/docs-site/)
+into the repository root, then adapt the package name, Python import path,
+Astro `site` and `base`, expected routes, and changed-file filters. The sample
+uses a root-level Astro site. Choose an empty `base` for the organization
+homepage and `/<repository-name>` for a project site. Preserve established
+routes when migrating existing pages. Set the repository's Pages source to
+GitHub Actions before enabling deployment from pushes to the default branch.
+
+The workflow builds on pull requests and deploys only from the default branch
+or a manual dispatch on that branch. It watches Markdown, Astro configuration,
+lockfiles, site scripts, and Python source files so API changes rebuild their
+references. Keep the full action commit SHAs reviewed and pinned; do not replace
+them with moving tags.
+
+Pydocs can create `objects.inv`, `symbols.json`, `llms.txt`, and Markdown
+representations of generated API pages. Keep those outputs in the static site
+build. Add release-attached Griffe dumps only when a real aggregation need
+requires them; if used, record the package version, source commit, and Griffe
+version with the artifact and consume an immutable release URL.
 
 ## Reusable package workflow
 

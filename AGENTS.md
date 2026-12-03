@@ -32,6 +32,8 @@ create remote issues for temporary implementation steps.
   the organization profile and logo assets.
 - Prefer editing the current policy or template over adding another framework,
   tool, or competing source of truth.
+- Follow the [documentation toolchain guidance](docs/tooling.md) for Astro,
+  Starlight, Pydocs, pinned Griffe extraction, and pnpm when updating a site.
 
 ## Verification
 

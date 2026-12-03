@@ -39,3 +39,9 @@ The repository-level `AGENTS.md` and the updates to the engineering and
 contribution policies were authored from PySparky issue #11 and the owner's
 one-board decision. The guidance is original policy text; no third-party
 instructions or implementation code were copied.
+
+The Astro, Starlight, Pydocs, Griffe, Pagefind, mise, uv, pnpm, and GitHub
+Pages documentation standard in `docs/tooling.md` was authored from the
+maintainer-approved migration handoff in `.github#10`. Upstream documentation
+was consulted for supported configuration; no upstream documentation text or
+implementation code was copied.
